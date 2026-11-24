@@ -1,0 +1,464 @@
+---
+import Base from "../layouts/Base.astro";
+import Toolkit from "../components/Toolkit.astro";
+import "../styles/home.css";
+---
+<Base
+  title="Rebel Works — Custom Roblox Map, System & Asset Commissions"
+  description="Rebel Works builds custom Roblox maps, scripted systems and ready-made assets that don't look like everyone else's. Clean builds, ready to ship. Commissions open worldwide, including Indonesia."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Rebel Works",
+    description: "Custom Roblox map building, system scripting and asset commissions.",
+    url: Astro.site?.href,
+    logo: new URL("/assets/rebel-works-icon.png", Astro.site).href,
+    image: new URL("/og.png", Astro.site).href,
+    areaServed: "Worldwide",
+    serviceType: ["Roblox map building", "Roblox system scripting", "Roblox assets"],
+  }}
+>
+
+  <main class="page">
+
+    <!-- ============ HEADER ============ -->
+    <header>
+      <section class="section menu-section">
+        <div class="menu-container">
+          <nav class="menu" aria-label="Main">
+            <ul class="menu-list">
+              <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="#services">Services</a></li>
+              <li><a class="link" href="#packages">Packages</a></li>
+              <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mobile-menu-wrap">
+          <button class="menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="mobile-menu" data-menu aria-label="Mobile">
+            <img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" class="mobile-logo" width="296" height="44">
+            <ul class="mobile-list">
+              <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="#services">Services</a></li>
+              <li><a class="link" href="#packages">Packages</a></li>
+              <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section fluid">
+        <div class="apply-panel" data-apply>
+          <div class="apply-info">
+            <div>
+              <p class="h4 apply-date">Commissions open,</p>
+              <p class="h4 apply-mode">Worldwide</p>
+            </div>
+            <img class="apply-sticker" src="/assets/rebel-works-icon.svg" width="72" height="72" alt="">
+          </div>
+          <div class="apply-btn">
+            <a class="button button-default" href="#discord">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path d="M3 3h9a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H3z" fill="currentColor" />
+              </svg>
+              Order on Discord
+            </a>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="hero-stats">
+            <div class="reveal">
+              <p class="stat-value h2">100%</p>
+              <p class="stat-name">Custom</p>
+            </div>
+            <div class="reveal">
+              <p class="stat-value h2">3</p>
+              <p class="stat-name">Services</p>
+            </div>
+          </div>
+          <div class="hero-logo">
+            <img class="reveal" src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="560" height="83">
+            <h1 class="hero-headline reveal">Never stop building</h1>
+          </div>
+          <div class="hero-sticker" aria-hidden="true">
+            <svg viewBox="0 0 203 135" width="203" height="135">
+              <rect x="14" y="18" width="175" height="96" rx="10" fill="#bbf555" stroke="#291e2e" stroke-width="4" />
+              <rect x="26" y="30" width="151" height="72" rx="4" fill="none" stroke="#291e2e" stroke-width="3" />
+              <path d="M78 114 L66 130 H137 L125 114" fill="#bbf555" stroke="#291e2e" stroke-width="4"
+                stroke-linejoin="round" />
+              <path d="M88 18 L101 4 L114 18" fill="none" stroke="#291e2e" stroke-width="4" stroke-linecap="round" />
+              <text x="101.5" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800"
+                font-size="34" fill="#291e2e">100%</text>
+              <text x="101.5" y="92" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700"
+                font-size="13" fill="#291e2e">Custom</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- ============ PREMISE (big illustration + callouts) ============ -->
+    <section class="section fluid">
+      <div class="premise">
+        <div class="premise-art ref-art" aria-hidden="true">
+          <img class="ref-left" src="/assets/left@2x.webp" alt="">
+          <img class="ref-code" src="/assets/code@2x.webp" alt="">
+          <img class="ref-right" src="/assets/right@2x.webp" alt="" onerror="this.remove()">
+        </div>
+        <div class="callout callout-one reveal">
+          <div class="callout-bg right"></div>
+          <div class="callout-box">
+            <p class="h4">Not only is it important that your map looks good...</p>
+          </div>
+        </div>
+        <div class="callout callout-two reveal">
+          <div class="callout-bg left"></div>
+          <div class="callout-box">
+            <p class="h4">...but it's also important that your systems actually work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INNOVATE (headline + comic panels) ============ -->
+    <section class="section fluid" id="services">
+      <div class="innovate">
+        <h2 class="h3 innovate-headline reveal">Most Roblox games look the same: toolbox maps, copy-pasted scripts, lag
+          everywhere. Your game should be unlike any other. Ditch the template, give it <span class="accent">an
+            identity</span>; let's <span class="accent">#build-different</span></h2>
+        <div class="panels">
+          <div></div>
+          <div class="comic reveal">
+            <div class="comic-img tint-1" data-scene="map"></div>
+            <p class="comic-desc">#build-maps that feel alive. Lobbies, obbies, tycoons, open worlds.</p>
+          </div>
+          <div class="comic reveal">
+            <div class="comic-img tint-2" data-scene="system"></div>
+            <p class="comic-desc">#build-systems that just work. Rounds, shops, inventory, DataStores.</p>
+          </div>
+          <div class="comic reveal">
+            <div class="comic-img tint-3" data-scene="asset"></div>
+            <p class="comic-desc">#build-assets ready to drop in. No <del>headaches</del> setup needed.</p>
+          </div>
+          <div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <div class="features">
+      <div class="years">
+        <div class="year">
+          <div class="fifteen">
+            <h3 class="h2">TEMPLATE</h3>
+            <p class="p year-desc">Free toolbox maps and scripts copied from a tutorial. It runs, sure. But your game
+              sinks among thousands of others that look exactly the same.</p>
+          </div>
+        </div>
+        <div class="year">
+          <div class="twenty">
+            <h3 class="h2">REBEL</h3>
+            <p class="p year-desc">Maps and systems built from scratch around your idea. Clean, lightweight, documented,
+              and easy to expand when your game grows.</p>
+            <img class="brace ref-brace" src="/assets/opening-brace@2x.webp" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="feature reverse">
+          <div class="feature-info reveal">
+            <div>
+              <p class="feature-overline">Design</p>
+              <h3 class="h2 feature-title">Living maps</h3>
+            </div>
+            <div>
+              <p class="feature-desc">From rough blockout to final detail: lighting, atmosphere, player flow, and spots
+                made for screenshots. Maps that make players stay, not just pass through. Lobby, obby, tycoon, horror or
+                open world, built around the vibe of your game.</p>
+            </div>
+          </div>
+          <div class="feature-img">
+            <div class="feature-frame tint-a" data-scene="city"></div>
+            <img class="halftone ref-halftone" src="/assets/halftone.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-info reveal">
+            <div>
+              <p class="feature-overline">Build</p>
+              <h3 class="h2 feature-title">Working systems</h3>
+            </div>
+            <div>
+              <p class="feature-desc">Round systems, shops and currency, inventory, leaderboards, quests, and DataStores
+                that never lose player data. Written in clean, modern Luau, split into modules, and tested before
+                handoff.</p>
+            </div>
+          </div>
+          <div class="feature-img">
+            <div class="feature-frame tint-b" data-scene="nodes"></div>
+            <img class="halftone ref-halftone" src="/assets/halftone.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+
+        <div class="feature reverse">
+          <div class="feature-info reveal">
+            <div>
+              <p class="feature-overline">Ship</p>
+              <h3 class="h2 feature-title">Plug &amp; play</h3>
+            </div>
+            <div>
+              <p class="feature-desc">Every order ships complete: place or model files, a short setup guide, and
+                revision rounds as agreed. You focus on growing your game. We handle the technical side.</p>
+            </div>
+          </div>
+          <div class="feature-img">
+            <div class="feature-frame tint-c" data-scene="crates"></div>
+            <img class="halftone ref-halftone" src="/assets/halftone.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ PACKAGES (card grid) ============ -->
+    <div class="speakers" id="packages">
+      <section class="section">
+        <div class="block-header">
+          <div>
+            <p class="h3 overline">Pick your</p>
+            <p class="h1 accent-title">Packages</p>
+          </div>
+          <div class="callout-container">
+            <div class="callout">
+              <div class="callout-bg right"></div>
+              <div class="callout-box">
+                <p class="h4">Need something custom?</p>
+              </div>
+            </div>
+            <div><a class="button button-bif callout-cta" href="#discord">Let's talk</a></div>
+          </div>
+        </div>
+        <div class="cards">
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="lobby"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">01</div>
+                <div>
+                  <h3>Lobby</h3>
+                  <h4>Pack</h4>
+                </div>
+                <h4 class="card-right">Map</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="obby"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">02</div>
+                <div>
+                  <h3>Obby</h3>
+                  <h4>Kit</h4>
+                </div>
+                <h4 class="card-right">Map +<br>System</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="tycoon"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">03</div>
+                <div>
+                  <h3>Tycoon</h3>
+                  <h4>Starter</h4>
+                </div>
+                <h4 class="card-right">Map +<br>System</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="system"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">04</div>
+                <div>
+                  <h3>System</h3>
+                  <h4>Module</h4>
+                </div>
+                <h4 class="card-right">Scripting</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="asset"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">05</div>
+                <div>
+                  <h3>Asset</h3>
+                  <h4>Pack</h4>
+                </div>
+                <h4 class="card-right">Ready<br>to buy</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="city"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">06</div>
+                <div>
+                  <h3>Custom</h3>
+                  <h4>Commission</h4>
+                </div>
+                <h4 class="card-right">Your<br>brief</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="nodes"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">07</div>
+                <div>
+                  <h3>UI</h3>
+                  <h4>Kit</h4>
+                </div>
+                <h4 class="card-right">Interface</h4>
+              </div>
+            </div>
+          </a>
+          <a class="card" href="#discord">
+            <div class="card-img" data-scene="crates"></div>
+            <div class="card-wrap">
+              <div class="card-info">
+                <div class="card-badge" aria-hidden="true">08</div>
+                <div>
+                  <h3>Fix</h3>
+                  <h4>&amp; Optimize</h4>
+                </div>
+                <h4 class="card-right">Lag<br>fix</h4>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ TOOLKIT (logo wall) ============ -->
+    <div class="sponsors">
+      <section class="section">
+        <div class="block-header">
+          <div>
+            <p class="h3 overline">Our</p>
+            <p class="h1 accent-title">Toolkit</p>
+          </div>
+          <div class="callout-container">
+            <div class="callout">
+              <div class="callout-bg right"></div>
+              <div class="callout-box">
+                <p class="h4">Want to collab?</p>
+              </div>
+            </div>
+            <div><a class="button button-bif callout-cta" href="#discord">Contact us</a></div>
+          </div>
+        </div>
+        <Toolkit />
+        <div class="tools-cta">
+          <p class="h4">Here it is again.</p>
+          <a class="button button-bif" href="#discord">Start a project</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SOCIAL ============ -->
+    <div class="social">
+      <a class="social-cta discord" href="#" id="discord" target="_blank" rel="noreferrer noopener">
+        <svg class="social-icon" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M18 22 H102 V86 H58 L34 104 V86 H18 Z" fill="#fff" />
+          <circle cx="45" cy="54" r="7" fill="#7189da" />
+          <circle cx="75" cy="54" r="7" fill="#7189da" />
+        </svg>
+        <p class="h4 social-msg">Join the Rebel Works Discord server</p>
+      </a>
+      <a class="social-cta tiktok" href="#" target="_blank" rel="noreferrer noopener">
+        <svg class="social-icon" viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="18" y="18" width="84" height="84" rx="10" fill="#fff" />
+          <path d="M50 40 L82 60 L50 80 Z" fill="#1da1f2" />
+        </svg>
+        <p class="h4 social-msg">Follow us on TikTok for build videos</p>
+      </a>
+    </div>
+
+    <!-- ============ ORDER ============ -->
+    <div class="build" id="order">
+      <div class="stripe"></div>
+      <section class="section">
+        <img class="closing-brace ref-closing" src="/assets/closing-square-brace@2x.webp" alt="" aria-hidden="true">
+        <div class="build-sticker">
+          <img src="/assets/rebel-works-icon.svg" alt="" width="64" height="64">
+          <span>Rebel Works</span>
+        </div>
+        <div class="build-row">
+          <div class="build-body">
+            <h3 class="h2">Open Commissions</h3>
+            <p class="p build-desc">Got a game idea but don't know where to start? Send us your brief with <b>your
+                genre, references, features you need, and budget</b>. We'll reply with a concept, timeline, and quote.
+              Simple flow: brief, deposit, build, revisions, final payment, handoff. We speak English and Bahasa
+              Indonesia.</p>
+            <div class="build-cta"><a class="button button-bif" href="#discord">Send your brief!</a></div>
+          </div>
+          <div class="build-deco ref-deco" aria-hidden="true"><img class="ref-puzzle"
+              src="/assets/puzzle-piece-outline.png" alt=""><img class="ref-hand-r" src="/assets/puzzle-right-hand.svg"
+              alt=""><img class="ref-hand-b" src="/assets/puzzle-bottom-hand.svg" alt=""></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <section class="section">
+        <div class="footer">
+          <div>
+            <a href="#"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="260" height="38"></a>
+            <p class="p footer-tagline">Break the template.</p>
+            <p class="p footer-credits">Roblox maps, systems &amp; assets. Made in Indonesia, built for everyone.<br>Not
+              affiliated with Roblox Corporation.</p>
+          </div>
+          <div class="footer-links">
+            <div>
+              <h4 class="h3">Services</h4>
+              <ul>
+                <li><a href="#services">Map building</a></li>
+                <li><a href="#services">System scripting</a></li>
+                <li><a href="#packages">Ready-made assets</a></li>
+                <li><a href="#order">Custom commissions</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="h3">Social</h4>
+              <ul>
+                <li><a href="#discord">Discord</a></li>
+                <li><a href="#" target="_blank" rel="noreferrer noopener">TikTok</a></li>
+                <li><a href="#" target="_blank" rel="noreferrer noopener">Instagram</a></li>
+                <li><a href="#" target="_blank" rel="noreferrer noopener">YouTube</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="footer-art" data-art="footer" aria-hidden="true"></div>
+    </footer>
+  </main>
+  
+</Base>
+<script>
+  import "../scripts/home.js";
+</script>

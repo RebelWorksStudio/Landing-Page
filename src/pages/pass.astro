@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Rebel Works — Get your Rebel Pass" description="Claim your Rebel Pass and start a Roblox map, system or asset commission with Rebel Works." bodyClass="pass-page">
+
+<main class="page">
+  <header>
+    <div class="pass-hero">
+      <!-- lanyard ribbons -->
+      <svg class="lanyard" viewBox="0 0 800 522" aria-hidden="true">
+        <defs>
+          <path id="ribbon-l" d="M70,-20 C150,180 260,330 392,500"/>
+          <path id="ribbon-r" d="M730,-20 C650,180 540,330 408,500"/>
+        </defs>
+        <use href="#ribbon-r" fill="none" stroke="#3770ff" stroke-width="46"/>
+        <text class="ribbon-text" dy="6"><textPath href="#ribbon-r" startOffset="4%">REBEL WORKS · REBEL WORKS · REBEL WORKS · REBEL WORKS ·</textPath></text>
+        <use href="#ribbon-l" fill="none" stroke="#bbf555" stroke-width="46"/>
+        <text class="ribbon-text dark" dy="6"><textPath href="#ribbon-l" startOffset="4%">BREAK THE TEMPLATE · BREAK THE TEMPLATE · BREAK THE ·</textPath></text>
+        <rect x="378" y="482" width="44" height="40" rx="6" fill="#c9c6cc" stroke="#291e2e" stroke-width="4"/>
+        <rect x="390" y="494" width="20" height="10" rx="3" fill="#291e2e"/>
+      </svg>
+
+      <div class="pass-header">
+        <a href="/" aria-label="Rebel Works home"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="300" height="45"></a>
+        <h1 class="h3">Get your Rebel Pass</h1>
+      </div>
+
+      <pre class="code-bg" aria-hidden="true">local Pass = &#123;&#125;
+Pass.__index = Pass
+
+function Pass.new(owner)
+  local self = setmetatable(&#123;&#125;, Pass)
+  self.Owner = owner
+  self.Queue = "Open"
+  self.Status = "Rebel"
+  return self
+end
+
+function Pass:Start(brief)
+  -- maps, systems, assets
+  return Studio:Build(brief)
+end
+
+return Pass</pre>
+
+      <div class="pass-card" data-card>
+        <div class="pass-pattern" aria-hidden="true"><span></span></div>
+
+        <!-- step 1: form -->
+        <div class="pass-form" data-step="form">
+          <p class="pass-kicker">Commissions are open</p>
+          <form data-form novalidate>
+            <label class="sr-only" for="pass-name">Your name or Roblox username</label>
+            <input id="pass-name" class="pass-input" type="text" name="name" placeholder="Name or Roblox username" maxlength="24" autocomplete="nickname" required>
+            <button class="button button-bif pass-button" type="submit">Proceed</button>
+            <p class="pass-error" data-error role="alert" hidden>Type a name first.</p>
+          </form>
+        </div>
+
+        <!-- step 2: generated pass -->
+        <div class="pass-ticket" data-step="ticket" hidden>
+          <div class="ticket-top">
+            <div>
+              <p class="ticket-label">Rebel Pass</p>
+              <p class="ticket-name" data-name>—</p>
+            </div>
+            <div class="ticket-code" data-code aria-hidden="true"></div>
+          </div>
+          <dl class="ticket-meta">
+            <div><dt>Pass no.</dt><dd data-no>#RW-0000</dd></div>
+            <div><dt>Issued</dt><dd data-date>—</dd></div>
+            <div><dt>Status</dt><dd class="ok">Queue open</dd></div>
+          </dl>
+          <div class="ticket-actions">
+            <a class="button button-default" href="/#discord">Join Discord to start</a>
+            <button class="ticket-edit" type="button" data-edit>Edit name</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <footer>
+    <section class="section">
+      <div class="footer">
+        <div>
+          <a href="/"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="260" height="38"></a>
+          <p class="p footer-tagline">Break the template.</p>
+          <p class="p footer-credits">Roblox maps, systems &amp; assets. Made in Indonesia, built for everyone.<br>Not affiliated with Roblox Corporation.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4 class="h3">Services</h4>
+            <ul>
+              <li><a href="/#services">Map building</a></li>
+              <li><a href="/#services">System scripting</a></li>
+              <li><a href="/#packages">Ready-made assets</a></li>
+              <li><a href="/#order">Custom commissions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="h3">Social</h4>
+            <ul>
+              <li><a href="/#discord">Discord</a></li>
+              <li><a href="#" target="_blank" rel="noreferrer noopener">TikTok</a></li>
+              <li><a href="#" target="_blank" rel="noreferrer noopener">Instagram</a></li>
+              <li><a href="#" target="_blank" rel="noreferrer noopener">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </footer>
+</main>
+
+</Base>
+<script>
+  import "../scripts/pass.js";
+</script>

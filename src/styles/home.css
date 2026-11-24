@@ -1,0 +1,138 @@
+.preview-flag {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: #291e2e;
+      color: #bbf555;
+      font: 800 12px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 992px) {
+      .preview-flag {
+        bottom: auto;
+        top: 14px;
+        left: 12px;
+        transform: none;
+        font-size: 9px;
+        padding: 6px 10px;
+        max-width: calc(100% - 90px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: .9;
+      }
+    }
+
+    @media (min-width: 993px) {
+      .premise {
+        height: 1320px;
+      }
+    }
+
+    .ref-art img {
+      position: absolute;
+      height: auto;
+    }
+
+    .ref-code {
+      left: 50%;
+      top: 0;
+      width: 800px;
+      transform: translateX(-36%);
+    }
+
+    .ref-left {
+      left: 0;
+      top: 320px;
+      width: 786px;
+      max-width: 48vw;
+    }
+
+    .ref-right {
+      right: 0;
+      top: 400px;
+      width: 638px;
+      max-width: 40vw;
+    }
+
+    .ref-brace {
+      width: auto;
+      height: 220px;
+      object-fit: contain;
+    }
+
+    .ref-closing {
+      width: 195px;
+      height: auto;
+    }
+
+    .ref-halftone {
+      object-fit: none;
+      background: none;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .ref-deco {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .ref-deco img {
+      position: absolute;
+      height: auto;
+    }
+
+    .ref-puzzle {
+      left: 10%;
+      top: 20px;
+      width: 104px;
+    }
+
+    .ref-hand-r {
+      right: 0;
+      top: 60px;
+      width: 300px;
+    }
+
+    .ref-hand-b {
+      left: 20%;
+      bottom: 0;
+      width: 300px;
+    }
+
+    @media (max-width: 992px) {
+      .ref-art {
+        position: relative;
+        aspect-ratio: auto;
+        height: auto;
+        overflow: hidden;
+      }
+
+      .ref-left,
+      .ref-right {
+        display: none;
+      }
+
+      .ref-art .ref-code {
+        position: relative;
+        display: block;
+        left: -3.5%;
+        top: 0;
+        width: 125%;
+        max-width: none;
+        height: auto;
+        transform: none;
+      }
+
+      .premise {
+        padding: 0;
+      }
+    }

@@ -1,0 +1,28 @@
+---
+// Inline the SVGs so mono logos can follow `currentColor`.
+const files = import.meta.glob("../assets/logos/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const logo = (slug: string) => files[`../assets/logos/${slug}.svg`];
+
+const tools = [
+  { name: "Roblox Studio", slug: "roblox" },
+  { name: "Luau", slug: "luau" },
+  { name: "Lua", slug: "lua" },
+  { name: "Blender", slug: "blender" },
+  { name: "Figma", slug: "figma" },
+  { name: "ArtCraft", slug: "artcraft" },
+  { name: "CapCut", slug: "capcut" },
+  { name: "VS Code", slug: "vscode", mono: true },
+  { name: "Git", slug: "git" },
+  { name: "GitHub", slug: "github" },
+  { name: "Discord", slug: "discord" },
+  { name: "Azul", slug: "azul" },
+];
+---
+<ul class="tool-grid">
+  {tools.map((t) => (
+    <li class={`tool-tile${t.wide ? " wide" : ""}${t.mono ? " mono" : ""}`}>
+      <span class="tool-logo" aria-hidden="true" set:html={logo(t.slug)} />
+      <span class="tool-name">{t.name}</span>
+    </li>
+  ))}
+</ul>
