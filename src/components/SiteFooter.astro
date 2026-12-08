@@ -1,0 +1,33 @@
+---
+import { SOCIAL_LINKS } from "../data/social";
+---
+<footer>
+  <section class="section">
+    <div class="footer">
+      <div>
+        <a href="/"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="260" height="38"></a>
+        <p class="p footer-tagline">Break the template.</p>
+        <p class="p footer-credits">Roblox maps, systems &amp; assets. Made in Indonesia, built for everyone.<br>Not affiliated with Roblox Corporation.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4 class="h3">Services</h4>
+          <ul>
+            <li><a href="/#services">Map building</a></li>
+            <li><a href="/#services">System scripting</a></li>
+            <li><a href="/#packages">Ready-made systems</a></li>
+            <li><a href="/assets">3D assets</a></li>
+            <li><a href="/#order">Custom commissions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h3">Social</h4>
+          <ul>
+            <li><a href="/#discord">Discord</a></li>
+            {SOCIAL_LINKS.map((s) => <li><a href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</footer>

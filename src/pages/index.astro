@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import Toolkit from "../components/Toolkit.astro";
+import Showcase from "../components/Showcase.astro";
+import Packages from "../components/Packages.astro";
+import { SOCIAL_LINKS, TIKTOK_URL } from "../data/social";
 import "../styles/home.css";
 ---
 <Base
@@ -16,6 +19,7 @@ import "../styles/home.css";
     image: new URL("/og.png", Astro.site).href,
     areaServed: "Worldwide",
     serviceType: ["Roblox map building", "Roblox system scripting", "Roblox assets"],
+    sameAs: SOCIAL_LINKS.map((s) => s.url),
   }}
 >
 
@@ -28,6 +32,7 @@ import "../styles/home.css";
           <nav class="menu" aria-label="Main">
             <ul class="menu-list">
               <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="/assets">3D Assets</a></li>
               <li><a class="link" href="#services">Services</a></li>
               <li><a class="link" href="#packages">Packages</a></li>
               <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
@@ -42,6 +47,7 @@ import "../styles/home.css";
             <img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" class="mobile-logo" width="296" height="44">
             <ul class="mobile-list">
               <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="/assets">3D Assets</a></li>
               <li><a class="link" href="#services">Services</a></li>
               <li><a class="link" href="#packages">Packages</a></li>
               <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
@@ -225,132 +231,11 @@ import "../styles/home.css";
       </section>
     </div>
 
-    <!-- ============ PACKAGES (card grid) ============ -->
-    <div class="speakers" id="packages">
-      <section class="section">
-        <div class="block-header">
-          <div>
-            <p class="h3 overline">Pick your</p>
-            <p class="h1 accent-title">Packages</p>
-          </div>
-          <div class="callout-container">
-            <div class="callout">
-              <div class="callout-bg right"></div>
-              <div class="callout-box">
-                <p class="h4">Need something custom?</p>
-              </div>
-            </div>
-            <div><a class="button button-bif callout-cta" href="#discord">Let's talk</a></div>
-          </div>
-        </div>
-        <div class="cards">
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="lobby"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">01</div>
-                <div>
-                  <h3>Lobby</h3>
-                  <h4>Pack</h4>
-                </div>
-                <h4 class="card-right">Map</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="obby"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">02</div>
-                <div>
-                  <h3>Obby</h3>
-                  <h4>Kit</h4>
-                </div>
-                <h4 class="card-right">Map +<br>System</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="tycoon"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">03</div>
-                <div>
-                  <h3>Tycoon</h3>
-                  <h4>Starter</h4>
-                </div>
-                <h4 class="card-right">Map +<br>System</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="system"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">04</div>
-                <div>
-                  <h3>System</h3>
-                  <h4>Module</h4>
-                </div>
-                <h4 class="card-right">Scripting</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="asset"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">05</div>
-                <div>
-                  <h3>Asset</h3>
-                  <h4>Pack</h4>
-                </div>
-                <h4 class="card-right">Ready<br>to buy</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="city"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">06</div>
-                <div>
-                  <h3>Custom</h3>
-                  <h4>Commission</h4>
-                </div>
-                <h4 class="card-right">Your<br>brief</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="nodes"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">07</div>
-                <div>
-                  <h3>UI</h3>
-                  <h4>Kit</h4>
-                </div>
-                <h4 class="card-right">Interface</h4>
-              </div>
-            </div>
-          </a>
-          <a class="card" href="#discord">
-            <div class="card-img" data-scene="crates"></div>
-            <div class="card-wrap">
-              <div class="card-info">
-                <div class="card-badge" aria-hidden="true">08</div>
-                <div>
-                  <h3>Fix</h3>
-                  <h4>&amp; Optimize</h4>
-                </div>
-                <h4 class="card-right">Lag<br>fix</h4>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-    </div>
+    <!-- ============ PACKAGES (3 offers) ============ -->
+    <Packages />
+
+    <!-- ============ RECENT BUILDS (showcase) ============ -->
+    <Showcase />
 
     <!-- ============ TOOLKIT (logo wall) ============ -->
     <div class="sponsors">
@@ -388,7 +273,7 @@ import "../styles/home.css";
         </svg>
         <p class="h4 social-msg">Join the Rebel Works Discord server</p>
       </a>
-      <a class="social-cta tiktok" href="#" target="_blank" rel="noreferrer noopener">
+      <a class="social-cta tiktok" href={TIKTOK_URL} target="_blank" rel="noreferrer noopener">
         <svg class="social-icon" viewBox="0 0 120 120" aria-hidden="true">
           <rect x="18" y="18" width="84" height="84" rx="10" fill="#fff" />
           <path d="M50 40 L82 60 L50 80 Z" fill="#1da1f2" />
@@ -438,7 +323,8 @@ import "../styles/home.css";
               <ul>
                 <li><a href="#services">Map building</a></li>
                 <li><a href="#services">System scripting</a></li>
-                <li><a href="#packages">Ready-made assets</a></li>
+                <li><a href="#packages">Ready-made systems</a></li>
+                <li><a href="/assets">3D assets</a></li>
                 <li><a href="#order">Custom commissions</a></li>
               </ul>
             </div>
@@ -446,9 +332,7 @@ import "../styles/home.css";
               <h4 class="h3">Social</h4>
               <ul>
                 <li><a href="#discord">Discord</a></li>
-                <li><a href="#" target="_blank" rel="noreferrer noopener">TikTok</a></li>
-                <li><a href="#" target="_blank" rel="noreferrer noopener">Instagram</a></li>
-                <li><a href="#" target="_blank" rel="noreferrer noopener">YouTube</a></li>
+                {SOCIAL_LINKS.map((s) => <li><a href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a></li>)}
               </ul>
             </div>
           </div>

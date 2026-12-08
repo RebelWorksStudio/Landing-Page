@@ -1,0 +1,53 @@
+/* /assets page: 3D models sold on their own. Shared tokens live in global.css. */
+.assets-page { background: var(--red); }
+
+.assets-bar { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-6x); padding-bottom: var(--space-6x); }
+.assets-bar img { display: block; height: auto; }
+.assets-nav { display: flex; gap: var(--space-8x); list-style: none; margin: 0; padding: 0; }
+.assets-nav a { color: var(--white); font: 700 18px var(--font-sans-alt); }
+.assets-nav a:hover { color: var(--yellow); }
+
+.assets-hero { padding-top: var(--space-16x); padding-bottom: var(--space-8x); }
+.assets-hero .accent-title { margin-top: -12px; line-height: 1.1; }
+.assets-lead { max-width: 640px; margin-top: var(--space-4x); }
+.assets-note { display: inline-block; margin: var(--space-6x) 0 0; background: var(--grey); color: var(--yellow); font: 700 15px var(--font-sans-alt); padding: 10px 16px; border-radius: 8px; }
+
+.asset-set { padding-top: var(--space-16x); }
+.asset-set-head { max-width: 720px; margin-bottom: var(--space-8x); }
+.asset-set-summary { margin-top: var(--space-2x); }
+.asset-set-link { display: inline-block; margin-top: var(--space-4x); color: var(--yellow); font: 800 16px var(--font-sans-alt); }
+.asset-set-link:hover { text-decoration: underline; }
+.asset-set-link.is-soon { color: var(--white); opacity: .75; }
+
+.asset-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6x); }
+.asset-card { display: flex; flex-direction: column; background: var(--white); color: var(--grey); border: 3px solid var(--grey); border-radius: 12px; box-shadow: 8px 8px 0 var(--grey); overflow: hidden; }
+
+.asset-art { position: relative; aspect-ratio: 16 / 10; background: #e9e7ec; border-bottom: 3px solid var(--grey); display: grid; place-items: center; overflow: hidden; }
+.asset-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s cubic-bezier(.2, .6, .35, 1); }
+.asset-card:hover .asset-art img { transform: scale(1.05); }
+.asset-art iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.asset-noimg { width: 100%; height: 100%; display: grid; place-items: center; font: 900 48px var(--font-sans); color: var(--yellow); background: repeating-linear-gradient(-45deg, var(--grey) 0 18px, #3a2e40 18px 36px); }
+.asset-view { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; background: var(--grey); color: var(--white); border: 0; border-radius: 8px; padding: 8px 12px; font: 700 14px var(--font-sans-alt); cursor: pointer; }
+.asset-view:hover { background: var(--blue); }
+.asset-view:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.asset-body { flex: 1; display: flex; flex-direction: column; padding: var(--space-4x) var(--space-5x) var(--space-5x); }
+.asset-name { margin: 0; font: 900 22px/1.25 var(--font-sans); }
+.asset-meta { margin: 4px 0 0; font-size: 14px; opacity: .7; }
+.asset-price { margin: var(--space-4x) 0 0; font: 800 15px var(--font-sans-alt); }
+.asset-actions { margin-top: auto; padding-top: var(--space-4x); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.asset-buy { font-size: 15px; padding: 12px 22px; }
+.asset-sketchfab { color: var(--grey); font: 700 14px var(--font-sans-alt); text-decoration: underline; }
+.asset-sketchfab:hover { color: var(--blue); }
+
+.assets-cta { padding: 96px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6x); }
+
+@media (max-width: 992px) {
+  .assets-bar, .assets-hero, .asset-set, .assets-cta { padding-left: var(--space-6x); padding-right: var(--space-6x); }
+}
+@media (max-width: 640px) {
+  .assets-nav { gap: var(--space-4x); }
+  .assets-nav a { font-size: 15px; }
+  .assets-bar img { width: 150px; }
+  .assets-nav li:last-child { display: none; }
+}

@@ -1,0 +1,87 @@
+---
+import { COMING_SOON, LIVE_BUILDS } from "../data/showcase";
+
+const imgBase = (slug: string, file: string) => `/assets/showcase/${slug}/${file}`;
+const headerVideo = LIVE_BUILDS.find((b) => b.videoUrl)?.videoUrl;
+---
+<div class="showcase" id="builds">
+  <section class="section">
+    <div class="block-header">
+      <div>
+        <p class="h3 overline">Recent</p>
+        <p class="h1 accent-title">Builds</p>
+      </div>
+      <div class="callout-container">
+        <div class="callout">
+          <div class="callout-bg right"></div>
+          <div class="callout-box">
+            <p class="h4">See it in action.</p>
+          </div>
+        </div>
+        {headerVideo && (
+          <div>
+            <a class="button button-bif callout-cta" href={headerVideo} target="_blank" rel="noreferrer noopener">Watch on YouTube</a>
+          </div>
+        )}
+      </div>
+    </div>
+
+    {LIVE_BUILDS.map((build) => {
+      const [lead, ...rest] = build.shots;
+      return (
+        <article class="build-showcase">
+          <div class="build-head">
+            <span class="build-kind">{build.kind}</span>
+            <h3 class="h2 build-title">{build.title}</h3>
+            <p class="p build-summary">{build.summary}</p>
+          </div>
+          <div class="shots">
+            <a class="shot shot-lead" href={build.videoUrl} target="_blank" rel="noreferrer noopener" aria-label={`Watch ${build.title} on YouTube`}>
+              <img
+                src={`${imgBase(build.slug, lead.file)}-1280.webp`}
+                srcset={`${imgBase(build.slug, lead.file)}-640.webp 640w, ${imgBase(build.slug, lead.file)}-1280.webp 1280w`}
+                sizes="(max-width: 992px) 100vw, 60vw"
+                width="1280" height="720" loading="lazy" decoding="async" alt={lead.alt}
+              />
+              <span class="shot-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              </span>
+              <span class="shot-caption">{lead.caption}</span>
+            </a>
+            {rest.map((shot) => (
+              <figure class="shot">
+                <img
+                  src={`${imgBase(build.slug, shot.file)}-640.webp`}
+                  srcset={`${imgBase(build.slug, shot.file)}-640.webp 640w, ${imgBase(build.slug, shot.file)}-1280.webp 1280w`}
+                  sizes="(max-width: 992px) 50vw, 25vw"
+                  width="640" height="360" loading="lazy" decoding="async" alt={shot.alt}
+                />
+                <figcaption class="shot-caption">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </article>
+      );
+    })}
+
+    {COMING_SOON.length > 0 && (
+      <div class="soon">
+        <h3 class="h3 soon-heading">Coming soon</h3>
+        <ul class="soon-grid">
+          {COMING_SOON.map((build) => (
+            <li class="soon-card">
+              <div class="soon-art" aria-hidden="true">
+                <span class="soon-stamp">Coming soon</span>
+              </div>
+              <div class="soon-body">
+                <span class="build-kind">{build.kind}</span>
+                <h4 class="soon-title">{build.title}</h4>
+                <p class="soon-summary">{build.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</div>

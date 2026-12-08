@@ -1,0 +1,60 @@
+---
+import { PACKAGES } from "../data/packages";
+import { SHOWCASE } from "../data/showcase";
+---
+<div class="speakers" id="packages">
+  <section class="section">
+    <div class="block-header">
+      <div>
+        <p class="h3 overline">Pick your</p>
+        <p class="h1 accent-title">Packages</p>
+      </div>
+      <div class="callout-container">
+        <div class="callout">
+          <div class="callout-bg right"></div>
+          <div class="callout-box">
+            <p class="h4">Not sure which one?</p>
+          </div>
+        </div>
+        <div><a class="button button-bif callout-cta" href="#discord">Ask us</a></div>
+      </div>
+    </div>
+
+    <ol class="offers">
+      {PACKAGES.map((offer, i) => (
+        <li class="offer">
+          <div class="offer-art" data-scene={offer.scene} aria-hidden="true"></div>
+          <div class="offer-body">
+            <span class="offer-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="offer-title">{offer.title}</h3>
+            <p class="offer-tagline">{offer.tagline}</p>
+            <ul class="offer-includes">
+              {offer.includes.map((item) => <li>{item}</li>)}
+            </ul>
+            {offer.listSystems && (
+              <ul class="offer-systems" aria-label="Available systems">
+                {SHOWCASE.map((build) => (
+                  <li class={build.status === "live" ? "is-live" : "is-soon"}>
+                    {build.title.replace(/ System$/, "")}
+                    {build.status !== "live" && <span class="offer-soon"> · soon</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div class="offer-foot">
+              <p class="offer-price">{offer.price ?? offer.priceNote}</p>
+              <a
+                class="button button-bif offer-cta"
+                href={offer.cta.href}
+                {...(offer.cta.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+              >
+                {offer.cta.label}
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="offers-assets">Just need the 3D models, without the scripts? <a href="/assets">Browse 3D assets →</a></p>
+  </section>
+</div>
