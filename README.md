@@ -54,6 +54,16 @@ Sudah ada: title dan description per halaman, canonical, Open Graph + Twitter ca
 - **Indexing otomatis aman.** Hanya deployment *production* di Vercel yang `index, follow`. Preview deployment dan `npm run dev` otomatis `noindex` (diatur di `src/layouts/Base.astro`).
 - **Domain.** Set environment variable `SITE_URL` (contoh `https://rebelworks.id`) di Vercel supaya canonical, sitemap, dan OG memakai domain asli. Tanpa itu, dipakai URL `*.vercel.app` atau placeholder `rebelworks.example`.
 
+## Google Analytics
+
+Situs memakai Google Analytics 4. Tag hanya dimuat di deploy production (Netlify `CONTEXT=production` / Vercel `VERCEL_ENV=production`), tidak di `npm run dev` maupun deploy preview.
+
+1. Di analytics.google.com: Admin → Aliran data → Web → Lihat petunjuk tag. Salin ID tag Google (`GTM-XXXXXXX`), atau **Measurement ID** (`G-XXXXXXX`) di detail aliran data. Keduanya didukung.
+2. Di Netlify: Site configuration → Environment variables → tambahkan `PUBLIC_GA_ID` = ID tersebut (saat ini `GTM-W6FG2K2X`). Jangan tempel snippet Google ke kode: tag sudah dipasang di `src/layouts/Base.astro`.
+3. Trigger deploy ulang. Cek di GA4 → Reports → Realtime sambil membuka situs.
+
+Tanpa `PUBLIC_GA_ID`, tidak ada tag yang dimuat. ID dengan format salah membuat build gagal. Lihat `.env.example`.
+
 ## Deploy ke Vercel
 
 1. Push folder `astro/` ke GitHub (atau jadikan Root Directory di repo yang lebih besar).

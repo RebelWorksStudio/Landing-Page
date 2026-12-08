@@ -11,9 +11,22 @@ interface Props {
 }
 const { title, description, noindex = false, bodyClass, image = "/og.png", jsonLd } = Astro.props;
 
-// Only the real production deployment is indexable; local dev and Vercel preview URLs are not.
-const isProd = !import.meta.env.DEV && (process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true);
+// Only the real production deployment is indexable and tracked; local dev and preview deploys are not.
+// VERCEL_ENV (Vercel) and CONTEXT (Netlify) are "production" on the live site.
+const deployEnv = process.env.VERCEL_ENV ?? process.env.CONTEXT;
+const isProd = !import.meta.env.DEV && (deployEnv ? deployEnv === "production" : true);
 const blockIndexing = noindex || !isProd;
+
+// Google tag: set PUBLIC_GA_ID in the host's environment variables.
+// Accepts a Google tag / Tag Manager container ("GTM-XXXXXXX", loads gtm.js as Google's install
+// snippet does) or a GA4 measurement ID ("G-XXXXXXX", loads gtag.js + config).
+const GA_ID_PATTERN = /^(GTM|G)-[A-Z0-9]{4,20}$/;
+const gaId = import.meta.env.PUBLIC_GA_ID?.trim() ?? "";
+if (gaId && !GA_ID_PATTERN.test(gaId)) {
+  throw new Error(`PUBLIC_GA_ID must look like "GTM-XXXXXXX" or "G-XXXXXXX", got "${gaId}".`);
+}
+const loadAnalytics = isProd && gaId.length > 0;
+const isContainer = gaId.startsWith("GTM-");
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -53,6 +66,27 @@ const ogImage = new URL(image, Astro.site).href;
       rel="stylesheet"
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {loadAnalytics && isContainer && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gaId}`}></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag("js", new Date());
+        </script>
+      </>
+    )}
+    {loadAnalytics && !isContainer && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", gaId);
+        </script>
+      </>
+    )}
   </head>
   <body class={bodyClass}>
     <slot />
