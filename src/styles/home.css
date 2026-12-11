@@ -148,6 +148,7 @@ a.contact-handle:hover { text-decoration: underline; }
 .contact-copy { flex: none; background: var(--white); color: var(--grey); border: 0; border-radius: 6px; padding: 8px 12px; font: 800 13px var(--font-sans-alt); cursor: pointer; }
 .contact-copy:hover, .contact-copy.is-done { background: var(--yellow); }
 .contact-copy:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.contact-add { margin-top: 6px; font-size: 16px; padding: 12px 26px; }
 .contact-hint { margin: 6px 0 0; max-width: 420px; color: var(--white); font: 600 15px/1.5 var(--font-sans-alt); }
 .contact-hint a { color: var(--white); text-decoration: underline; font-weight: 800; }
 #contact { scroll-margin-top: 24px; }

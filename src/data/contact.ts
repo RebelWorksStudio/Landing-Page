@@ -8,4 +8,12 @@
 export const CONTACT_EMAIL = "rebelworkstudio@gmail.com";
 export const DISCORD_USERNAME = "rebelworkstudio";
 
+/**
+ * DISCORD_USER_ID: Settings > Advanced > Developer Mode, then right-click your name > Copy User ID.
+ * Opens your profile with an "Add Friend" button. It does not always open for strangers,
+ * so the username stays on the page as the fallback.
+ */
+export const DISCORD_USER_ID = "1577025074391687221";
+
 export const hasDiscord = DISCORD_USERNAME.trim().length > 0;
+export const DISCORD_PROFILE_URL = DISCORD_USER_ID ? `https://discord.com/users/${DISCORD_USER_ID}` : "";

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { CONTACT_EMAIL, DISCORD_USERNAME, hasDiscord } from "../data/contact";
+import { CONTACT_EMAIL, DISCORD_PROFILE_URL, DISCORD_USERNAME, hasDiscord } from "../data/contact";
 
 const TYPES = [
   { value: "system", label: "Ready-made system" },
@@ -122,7 +122,7 @@ return Pass</pre>
               Copied! On Discord, add <b>@{DISCORD_USERNAME}</b> as a friend, then paste it in a DM.
               <span class="ticket-hint-actions">
                 <button class="contact-copy" type="button" data-copy={DISCORD_USERNAME}>Copy username</button>
-                <a href="https://discord.com/channels/@me" target="_blank" rel="noreferrer noopener">Open Discord ↗</a>
+                <a href={DISCORD_PROFILE_URL || "https://discord.com/channels/@me"} target="_blank" rel="noreferrer noopener">{DISCORD_PROFILE_URL ? "Add on Discord ↗" : "Open Discord ↗"}</a>
               </span>
             </p>
             <button class="ticket-edit" type="button" data-edit>Edit pass</button>
