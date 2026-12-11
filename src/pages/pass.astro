@@ -1,8 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import { CONTACT_EMAIL, DISCORD_USERNAME, hasDiscord } from "../data/contact";
+
+const TYPES = [
+  { value: "system", label: "Ready-made system" },
+  { value: "asset", label: "3D asset only" },
+  { value: "custom", label: "Custom system" },
+  { value: "map", label: "Custom map" },
+  { value: "ui", label: "UI / HUD" },
+  { value: "fix", label: "Fix & optimize my game" },
+];
+const BUDGETS = ["Under $25", "$25 – $100", "$100 – $300", "$300+", "Not sure yet"];
+const DEADLINES = ["No rush", "Within 1 month", "Within 2 weeks", "ASAP"];
 ---
-<Base title="Rebel Works — Get your Rebel Pass" description="Claim your Rebel Pass and start a Roblox map, system or asset commission with Rebel Works." bodyClass="pass-page">
+<Base title="Rebel Works — Get your Rebel Pass" description="Order a Roblox system, 3D asset, map or fix from Rebel Works. Fill your Rebel Pass in a minute and send it to us on Discord or by email." bodyClass="pass-page">
 
 <main class="page">
   <header>
@@ -24,6 +36,7 @@ import SiteFooter from "../components/SiteFooter.astro";
       <div class="pass-header">
         <a href="/" aria-label="Rebel Works home"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="300" height="45"></a>
         <h1 class="h3">Get your Rebel Pass</h1>
+        <p class="pass-sub">Tell us what you need. You get a pass to send us, we reply with a price.</p>
       </div>
 
       <pre class="code-bg" aria-hidden="true">local Pass = &#123;&#125;
@@ -49,17 +62,44 @@ return Pass</pre>
 
         <!-- step 1: form -->
         <div class="pass-form" data-step="form">
-          <p class="pass-kicker">Commissions are open</p>
+          <p class="pass-kicker">Orders are open</p>
           <form data-form novalidate>
-            <label class="sr-only" for="pass-name">Your name or Roblox username</label>
-            <input id="pass-name" class="pass-input" type="text" name="name" placeholder="Name or Roblox username" maxlength="24" autocomplete="nickname" required>
-            <button class="button button-bif pass-button" type="submit">Proceed</button>
-            <p class="pass-error" data-error role="alert" hidden>Type a name first.</p>
+            <label class="pass-label" for="pass-name">Your name or Roblox username</label>
+            <input id="pass-name" class="pass-input" type="text" name="name" placeholder="e.g. BuilderKid" maxlength="24" autocomplete="nickname" required>
+
+            <label class="pass-label" for="pass-type">What do you need?</label>
+            <select id="pass-type" class="pass-input pass-select" name="type">
+              {TYPES.map((t) => <option value={t.value}>{t.label}</option>)}
+            </select>
+
+            <label class="pass-label" for="pass-item">Which one? <span>(optional)</span></label>
+            <input id="pass-item" class="pass-input" type="text" name="item" placeholder="e.g. Ice Skate System, Dance Floor" maxlength="60">
+
+            <div class="pass-pair">
+              <div>
+                <label class="pass-label" for="pass-budget">Budget (USD)</label>
+                <select id="pass-budget" class="pass-input pass-select" name="budget">
+                  {BUDGETS.map((b) => <option>{b}</option>)}
+                </select>
+              </div>
+              <div>
+                <label class="pass-label" for="pass-deadline">When?</label>
+                <select id="pass-deadline" class="pass-input pass-select" name="deadline">
+                  {DEADLINES.map((d) => <option>{d}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <label class="pass-label" for="pass-brief">Details <span>(optional)</span></label>
+            <textarea id="pass-brief" class="pass-input pass-textarea" name="brief" rows="3" maxlength="600" placeholder="Genre, features, references, R15 or R6…"></textarea>
+
+            <button class="button button-bif pass-button" type="submit">Get my pass</button>
+            <p class="pass-error" data-error role="alert" hidden>Type your name first.</p>
           </form>
         </div>
 
         <!-- step 2: generated pass -->
-        <div class="pass-ticket" data-step="ticket" hidden>
+        <div class="pass-ticket" data-step="ticket" data-email={CONTACT_EMAIL} data-discord={DISCORD_USERNAME} hidden>
           <div class="ticket-top">
             <div>
               <p class="ticket-label">Rebel Pass</p>
@@ -69,12 +109,23 @@ return Pass</pre>
           </div>
           <dl class="ticket-meta">
             <div><dt>Pass no.</dt><dd data-no>#RW-0000</dd></div>
-            <div><dt>Issued</dt><dd data-date>—</dd></div>
-            <div><dt>Status</dt><dd class="ok">Queue open</dd></div>
+            <div><dt>Order</dt><dd data-type>—</dd></div>
+            <div><dt>Budget</dt><dd data-budget>—</dd></div>
           </dl>
+          <p class="ticket-step">Last step: send this pass to us.</p>
           <div class="ticket-actions">
-            <a class="button button-default" href="/#discord">Join Discord to start</a>
-            <button class="ticket-edit" type="button" data-edit>Edit name</button>
+            {hasDiscord && (
+              <button class="button button-default" type="button" data-send-discord>Copy pass &amp; DM on Discord</button>
+            )}
+            <a class="button ticket-mail" href={`mailto:${CONTACT_EMAIL}`} data-send-email>Send by email</a>
+            <p class="ticket-hint" data-hint hidden>
+              Copied! On Discord, add <b>@{DISCORD_USERNAME}</b> as a friend, then paste it in a DM.
+              <span class="ticket-hint-actions">
+                <button class="contact-copy" type="button" data-copy={DISCORD_USERNAME}>Copy username</button>
+                <a href="https://discord.com/channels/@me" target="_blank" rel="noreferrer noopener">Open Discord ↗</a>
+              </span>
+            </p>
+            <button class="ticket-edit" type="button" data-edit>Edit pass</button>
           </div>
         </div>
       </div>
@@ -86,5 +137,6 @@ return Pass</pre>
 
 </Base>
 <script>
+  import "../scripts/copy.js";
   import "../scripts/pass.js";
 </script>

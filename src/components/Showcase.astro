@@ -34,6 +34,23 @@ const headerVideo = LIVE_BUILDS.find((b) => b.videoUrl)?.videoUrl;
             <span class="build-kind">{build.kind}</span>
             <h3 class="h2 build-title">{build.title}</h3>
             <p class="p build-summary">{build.summary}</p>
+            {build.features && build.features.length > 0 && (
+              <ul class="build-features">
+                {build.features.map((f) => <li>{f}</li>)}
+              </ul>
+            )}
+            {build.price && (
+              <div class="build-buy">
+                <p class="build-price">{build.price}<span> USD</span></p>
+                {build.buyUrl ? (
+                  <a class="button button-bif" href={build.buyUrl} target="_blank" rel="noreferrer noopener">Buy on BuiltByBit</a>
+                ) : (
+                  <a class="button button-bif" href={`/pass?type=system&item=${encodeURIComponent(build.title)}`}>Ask to buy</a>
+                )}
+                {build.product && <a class="build-details" href={`/systems/${build.slug}`}>Full details →</a>}
+              </div>
+            )}
+            {build.note && <p class="build-note">{build.note}{!build.buyUrl && build.price && " BuiltByBit page coming soon."}</p>}
           </div>
           <div class="shots">
             <a class="shot shot-lead" href={build.videoUrl} target="_blank" rel="noreferrer noopener" aria-label={`Watch ${build.title} on YouTube`}>

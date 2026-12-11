@@ -1,0 +1,170 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { SHOWCASE, SUPPORT_EMAIL, type ShowcaseBuild } from "../../data/showcase";
+import "../../styles/assets.css";
+import "../../styles/product.css";
+
+export function getStaticPaths() {
+  return SHOWCASE.filter((b) => b.status === "live" && b.price && b.product).map((build) => ({
+    params: { slug: build.slug },
+    props: { build },
+  }));
+}
+
+const { build } = Astro.props as { build: ShowcaseBuild };
+const p = build.product!;
+const [lead, ...rest] = build.shots;
+const img = (file: string, w: 640 | 1280) => `/assets/showcase/${build.slug}/${file}-${w}.webp`;
+const videoId = build.videoUrl?.match(/[?&]v=([\w-]{11})/)?.[1];
+const buyable = Boolean(build.buyUrl);
+const askHref = `/pass?type=system&item=${encodeURIComponent(build.title)}`;
+const priceNumber = build.price?.replace(/[^0-9.]/g, "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: build.title,
+  description: build.summary,
+  image: new URL(img(lead.file, 1280), Astro.site).href,
+  brand: { "@type": "Brand", name: "Rebel Works" },
+  ...(buyable && priceNumber
+    ? { offers: { "@type": "Offer", price: priceNumber, priceCurrency: "USD", url: build.buyUrl, availability: "https://schema.org/InStock" } }
+    : {}),
+};
+---
+<Base
+  title={`${build.title} for Roblox — Rebel Works`}
+  description={`${build.summary} ${build.note ?? ""}`.trim()}
+  image={img(lead.file, 1280)}
+  bodyClass="assets-page product-page"
+  jsonLd={jsonLd}
+>
+  <main class="page">
+    <header class="section assets-bar">
+      <a href="/" aria-label="Rebel Works home"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="220" height="33"></a>
+      <nav aria-label="Main">
+        <ul class="assets-nav">
+          <li><a href="/systems">Systems</a></li>
+          <li><a href="/assets">3D Assets</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="section pd-hero">
+      <div class="pd-intro">
+        <p class="pd-crumbs"><a href="/systems">Systems</a> / {build.title}</p>
+        <span class="build-kind">{build.kind} · Roblox · {p.version}</span>
+        <h1 class="h1 pd-title">{build.title}</h1>
+        <p class="p pd-summary">{build.summary}</p>
+
+        <div class="pd-buybox">
+          <p class="pd-price">{build.price}<span>USD · one-time</span></p>
+          {buyable ? (
+            <a class="button button-bif" href={build.buyUrl} target="_blank" rel="noreferrer noopener">Buy on BuiltByBit</a>
+          ) : (
+            <a class="button button-bif" href={askHref}>Ask to buy</a>
+          )}
+          <p class="pd-buynote">
+            {buyable ? "Instant download after checkout." : "BuiltByBit page coming soon. Fill a Rebel Pass to buy now."}
+          </p>
+        </div>
+        {build.note && <p class="pd-rig">{build.note}</p>}
+      </div>
+
+      <div class="pd-video" data-video={videoId}>
+        <img src={img(lead.file, 1280)} srcset={`${img(lead.file, 640)} 640w, ${img(lead.file, 1280)} 1280w`} sizes="(max-width: 992px) 100vw, 55vw" width="1280" height="720" alt={lead.alt} />
+        {videoId && (
+          <button class="shot-play pd-play" type="button" aria-label={`Play the ${build.title} video`}>
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+          </button>
+        )}
+      </div>
+    </section>
+
+    {build.features && (
+      <section class="section pd-block">
+        <h2 class="h3 pd-heading">What it does</h2>
+        <ul class="pd-features">
+          {build.features.map((f) => <li>{f}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {rest.length > 0 && (
+      <section class="section pd-block" aria-label="Screenshots">
+        <ul class="pd-gallery">
+          {rest.map((shot) => (
+            <li>
+              <figure class="shot">
+                <img src={img(shot.file, 640)} srcset={`${img(shot.file, 640)} 640w, ${img(shot.file, 1280)} 1280w`} sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw" width="640" height="360" loading="lazy" decoding="async" alt={shot.alt} />
+                <figcaption class="shot-caption">{shot.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="section pd-block pd-split">
+      <div class="pd-card">
+        <h2 class="pd-card-title">What's included</h2>
+        <ul class="pd-list">{p.included.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="pd-card">
+        <h2 class="pd-card-title">Setup in 3 steps</h2>
+        <ol class="pd-steps">{p.setup.map((s) => <li>{s}</li>)}</ol>
+        <p class="pd-small">Speeds, keys, hand-holding distance and more live in one Config module.</p>
+      </div>
+    </section>
+
+    <section class="section pd-block">
+      <h2 class="h3 pd-heading">Controls</h2>
+      <ul class="pd-controls">
+        {p.controls.map((c) => (
+          <li>
+            <span class="pd-keys">{c.keys.map((k) => <kbd>{k}</kbd>)}</span>
+            <span>{c.action}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section pd-block pd-split">
+      <div class="pd-card">
+        <h2 class="pd-card-title">Before you buy</h2>
+        <ul class="pd-list">{p.requirements.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <div class="pd-card">
+        <h2 class="pd-card-title">License & support</h2>
+        <p class="pd-text">{p.license}</p>
+        <p class="pd-text">Stuck on setup? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+      </div>
+    </section>
+
+    <section class="section assets-cta">
+      <p class="h3">{build.price} · {build.title}</p>
+      {buyable ? (
+        <a class="button button-bif" href={build.buyUrl} target="_blank" rel="noreferrer noopener">Buy on BuiltByBit</a>
+      ) : (
+        <a class="button button-bif" href={askHref}>Ask to buy</a>
+      )}
+    </section>
+
+    <SiteFooter />
+  </main>
+</Base>
+
+<script>
+  // Load YouTube only when asked.
+  const box = document.querySelector<HTMLElement>(".pd-video[data-video]");
+  box?.querySelector("button")?.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
+    frame.title = "Product video";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+  });
+</script>

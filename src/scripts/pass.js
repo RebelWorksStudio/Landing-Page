@@ -1,9 +1,18 @@
+import { copyText, flash } from "./copy.js";
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
 
   const form = $("[data-form]"), input = $("#pass-name"), error = $("[data-error]");
   const stepForm = $('[data-step="form"]'), stepTicket = $('[data-step="ticket"]');
   const card = $("[data-card]");
+  const field = (name) => form.elements.namedItem(name);
+
+  // Arriving from an "Ask to buy" button: /pass?type=asset&item=Dance%20Floor
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type");
+  if (type && [...field("type").options].some((o) => o.value === type)) field("type").value = type;
+  if (params.get("item")) field("item").value = params.get("item").slice(0, 60);
 
   // small stable hash so the same name always gets the same pass number and code
   const hash = (str) => {
@@ -29,20 +38,52 @@
     card.classList.toggle("is-ticket", step === "ticket");
   };
 
+  let passText = "";
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = input.value.trim().replace(/\s+/g, " ");
     if (!name) { error.hidden = false; input.focus(); return; }
     error.hidden = true;
-    const h = hash(name);
+
+    const typeLabel = field("type").selectedOptions[0].textContent;
+    const item = field("item").value.trim();
+    const budget = field("budget").value;
+    const deadline = field("deadline").value;
+    const brief = field("brief").value.trim();
+    const no = `#RW-${String(hash(name) % 10000).padStart(4, "0")}`;
+
+    passText = [
+      `REBEL PASS ${no}`,
+      `Name: ${name}`,
+      `Order: ${typeLabel}${item ? ` (${item})` : ""}`,
+      `Budget: ${budget}`,
+      `When: ${deadline}`,
+      ...(brief ? [`Details: ${brief}`] : []),
+    ].join("\n");
+
     $("[data-name]").textContent = name;
-    $("[data-no]").textContent = `#RW-${String(h % 10000).padStart(4, "0")}`;
-    $("[data-date]").textContent = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    $("[data-code]").innerHTML = blockCode(h);
+    $("[data-no]").textContent = no;
+    $("[data-type]").textContent = item || typeLabel;
+    $("[data-budget]").textContent = budget;
+    $("[data-code]").innerHTML = blockCode(hash(name));
+
+    const subject = `Rebel Pass ${no}: ${typeLabel}${item ? ` (${item})` : ""}`;
+    $("[data-send-email]").href =
+      `mailto:${stepTicket.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(passText)}`;
+    $("[data-hint]").hidden = true;
+
     card.classList.remove("flip");
     void card.offsetWidth; // restart the flip animation
     card.classList.add("flip");
     show("ticket");
+  });
+
+  $("[data-send-discord]")?.addEventListener("click", async (e) => {
+    const button = e.currentTarget; // currentTarget is null after the await
+    const ok = await copyText(passText);
+    flash(button, ok ? "Pass copied!" : "Copy failed");
+    $("[data-hint]").hidden = false;
   });
 
   input.addEventListener("input", () => { if (input.value.trim()) error.hidden = true; });

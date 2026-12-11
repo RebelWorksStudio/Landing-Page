@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { SHOWCASE } from "../../data/showcase";
+import "../../styles/assets.css";
+import "../../styles/product.css";
+
+const thumb = (slug: string, file: string, w: 640 | 1280) => `/assets/showcase/${slug}/${file}-${w}.webp`;
+---
+<Base
+  title="Rebel Works — Roblox Systems"
+  description="Ready-made Roblox systems by Rebel Works: drop them into your game, paste a few IDs and play. Ice Skate System available now, more coming soon."
+  bodyClass="assets-page systems-page"
+>
+  <main class="page">
+    <header class="assets-top">
+      <section class="section assets-bar">
+        <a href="/" aria-label="Rebel Works home"><img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" width="220" height="33"></a>
+        <nav aria-label="Main">
+          <ul class="assets-nav">
+            <li><a href="/assets">3D Assets</a></li>
+            <li><a href="/#packages">Packages</a></li>
+            <li><a href="/pass">Get a Pass</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="section assets-hero">
+        <p class="h3 overline">Ready-made</p>
+        <h1 class="h1 accent-title">Systems</h1>
+        <p class="p assets-lead">
+          Buy once, drop it into your game. Every system comes as one .rbxm with a short setup guide.
+        </p>
+      </section>
+    </header>
+
+    <section class="section sys-section">
+      <ul class="sys-grid">
+        {SHOWCASE.map((build, i) => {
+          const live = build.status === "live" && build.shots.length > 0;
+          const href = build.product ? `/systems/${build.slug}` : undefined;
+          const cover = build.shots[0];
+          return (
+            <li class={`sys-card${live ? "" : " is-soon"}`}>
+              <div class="sys-art">
+                {live && cover ? (
+                  <img src={thumb(build.slug, cover.file, 1280)} srcset={`${thumb(build.slug, cover.file, 640)} 640w, ${thumb(build.slug, cover.file, 1280)} 1280w`} sizes="(max-width: 992px) 100vw, 60vw" width="1280" height="720" loading={i === 0 ? "eager" : "lazy"} decoding="async" alt={cover.alt} />
+                ) : (
+                  <span class="sys-stamp">Coming soon</span>
+                )}
+              </div>
+              <div class="sys-body">
+                <span class="build-kind">{build.kind}</span>
+                <h2 class="sys-title">
+                  {href ? <a href={href}>{build.title}</a> : build.title}
+                </h2>
+                <p class="sys-summary">{build.summary}</p>
+                {build.note && <p class="sys-note">{build.note}</p>}
+                <div class="sys-foot">
+                  <p class="sys-price">{build.price ? <>{build.price} <span>USD</span></> : live ? "Price soon" : "In the works"}</p>
+                  {href ? (
+                    <a class="button button-bif sys-cta" href={href}>View system</a>
+                  ) : (
+                    <a class="sys-ask" href="/#contact">Want it first? Tell us →</a>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="section assets-cta">
+      <p class="h3">Need a system that isn't here?</p>
+      <a class="button button-bif" href="/pass?type=custom">Commission a custom system</a>
+    </section>
+
+    <SiteFooter />
+  </main>
+</Base>

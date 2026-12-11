@@ -4,6 +4,7 @@ import Toolkit from "../components/Toolkit.astro";
 import Showcase from "../components/Showcase.astro";
 import Packages from "../components/Packages.astro";
 import { SOCIAL_LINKS, TIKTOK_URL } from "../data/social";
+import { CONTACT_EMAIL, DISCORD_USERNAME, hasDiscord } from "../data/contact";
 import "../styles/home.css";
 ---
 <Base
@@ -32,10 +33,11 @@ import "../styles/home.css";
           <nav class="menu" aria-label="Main">
             <ul class="menu-list">
               <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="/systems">Systems</a></li>
               <li><a class="link" href="/assets">3D Assets</a></li>
               <li><a class="link" href="#services">Services</a></li>
               <li><a class="link" href="#packages">Packages</a></li>
-              <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
+              <li><a class="link" href="#contact">Contact</a></li>
             </ul>
           </nav>
         </div>
@@ -47,10 +49,11 @@ import "../styles/home.css";
             <img src="/assets/rebel-works-wordmark-h.svg" alt="Rebel Works" class="mobile-logo" width="296" height="44">
             <ul class="mobile-list">
               <li><a class="link" href="/pass">Get a Pass</a></li>
+              <li><a class="link" href="/systems">Systems</a></li>
               <li><a class="link" href="/assets">3D Assets</a></li>
               <li><a class="link" href="#services">Services</a></li>
               <li><a class="link" href="#packages">Packages</a></li>
-              <li><a class="link link-ext" href="#discord">Discord <span aria-hidden="true">↗</span></a></li>
+              <li><a class="link" href="#contact">Contact</a></li>
             </ul>
           </nav>
         </div>
@@ -66,11 +69,11 @@ import "../styles/home.css";
             <img class="apply-sticker" src="/assets/rebel-works-icon.svg" width="72" height="72" alt="">
           </div>
           <div class="apply-btn">
-            <a class="button button-default" href="#discord">
+            <a class="button button-default" href="/pass">
               <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
                 <path d="M3 3h9a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H3z" fill="currentColor" />
               </svg>
-              Order on Discord
+              Start an order
             </a>
           </div>
         </div>
@@ -252,27 +255,44 @@ import "../styles/home.css";
                 <p class="h4">Want to collab?</p>
               </div>
             </div>
-            <div><a class="button button-bif callout-cta" href="#discord">Contact us</a></div>
+            <div><a class="button button-bif callout-cta" href="#contact">Contact us</a></div>
           </div>
         </div>
         <Toolkit />
         <div class="tools-cta">
           <p class="h4">Here it is again.</p>
-          <a class="button button-bif" href="#discord">Start a project</a>
+          <a class="button button-bif" href="/pass">Start a project</a>
         </div>
       </section>
     </div>
 
     <!-- ============ SOCIAL ============ -->
     <div class="social">
-      <a class="social-cta discord" href="#" id="discord" target="_blank" rel="noreferrer noopener">
+      <div class="social-cta discord contact-cta" id="contact">
+        <span id="discord" aria-hidden="true"></span>
         <svg class="social-icon" viewBox="0 0 120 120" aria-hidden="true">
           <path d="M18 22 H102 V86 H58 L34 104 V86 H18 Z" fill="#fff" />
           <circle cx="45" cy="54" r="7" fill="#7189da" />
           <circle cx="75" cy="54" r="7" fill="#7189da" />
         </svg>
-        <p class="h4 social-msg">Join the Rebel Works Discord server</p>
-      </a>
+        <h2 class="h3 contact-title">Got a question? Talk to us.</h2>
+        {hasDiscord && (
+          <div class="contact-row">
+            <span class="contact-label">Discord</span>
+            <code class="contact-handle">@{DISCORD_USERNAME}</code>
+            <button class="contact-copy" type="button" data-copy={DISCORD_USERNAME}>Copy</button>
+          </div>
+        )}
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <a class="contact-handle" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <button class="contact-copy" type="button" data-copy={CONTACT_EMAIL}>Copy</button>
+        </div>
+        <p class="contact-hint">
+          {hasDiscord ? "On Discord, add us as a friend first, then send a DM." : "We reply within 1–2 days."}
+          {" "}Want to order? <a href="/pass">Fill a Rebel Pass</a>.
+        </p>
+      </div>
       <a class="social-cta tiktok" href={TIKTOK_URL} target="_blank" rel="noreferrer noopener">
         <svg class="social-icon" viewBox="0 0 120 120" aria-hidden="true">
           <rect x="18" y="18" width="84" height="84" rx="10" fill="#fff" />
@@ -298,7 +318,7 @@ import "../styles/home.css";
                 genre, references, features you need, and budget</b>. We'll reply with a concept, timeline, and quote.
               Simple flow: brief, deposit, build, revisions, final payment, handoff. We speak English and Bahasa
               Indonesia.</p>
-            <div class="build-cta"><a class="button button-bif" href="#discord">Send your brief!</a></div>
+            <div class="build-cta"><a class="button button-bif" href="/pass">Send your brief!</a></div>
           </div>
           <div class="build-deco ref-deco" aria-hidden="true"><img class="ref-puzzle"
               src="/assets/puzzle-piece-outline.png" alt=""><img class="ref-hand-r" src="/assets/puzzle-right-hand.svg"
@@ -331,7 +351,7 @@ import "../styles/home.css";
             <div>
               <h4 class="h3">Social</h4>
               <ul>
-                <li><a href="#discord">Discord</a></li>
+                <li><a href="#contact">Contact</a></li>
                 {SOCIAL_LINKS.map((s) => <li><a href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a></li>)}
               </ul>
             </div>
@@ -345,4 +365,5 @@ import "../styles/home.css";
 </Base>
 <script>
   import "../scripts/home.js";
+  import "../scripts/copy.js";
 </script>

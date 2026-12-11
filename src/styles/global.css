@@ -398,6 +398,36 @@ footer { position: relative; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .pass-card, .pass-card.flip { animation: none; } }
 
+/* Pass as an order form: the card sits in the page flow so a taller form fits, still hanging from the lanyard. */
+.pass-hero { height: auto; min-height: 996px; padding-bottom: 120px; }
+.pass-card { position: relative; top: auto; left: auto; margin: 150px auto 0; }
+.pass-card:focus-within { animation-play-state: paused; }
+.pass-sub { margin: 10px 0 0; color: var(--white); font: 600 16px/1.45 var(--font-sans); }
+.pass-label { display: block; margin: 16px 0 6px; font: 800 14px var(--font-sans); color: var(--grey); }
+.pass-label:first-of-type { margin-top: 0; }
+.pass-label span { font-weight: 600; color: #8a8290; }
+.pass-form .pass-input { height: 52px; font-size: 17px; padding: 0 14px; }
+.pass-select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23291e2e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 12px; padding-right: 36px !important; cursor: pointer; }
+.pass-form .pass-textarea { height: auto; min-height: 88px; padding: 12px 14px; resize: vertical; line-height: 1.45; font-size: 16px; }
+.pass-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pass-pair .pass-label:first-of-type { margin-top: 16px; }
+.pass-form .pass-button { margin-top: 20px; }
+.ticket-meta dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket-step { margin: 0 0 12px; font: 800 15px var(--font-sans); color: var(--grey); }
+.ticket-mail { width: 100%; height: 50px; background: var(--white); color: var(--grey); border: 3px solid var(--grey); font: 900 17px var(--font-sans); }
+.ticket-mail:hover { background: var(--yellow); }
+.ticket-hint { margin: 4px 0 0; padding: 12px 14px; background: #f3f1f5; border-radius: 10px; font: 600 14px/1.5 var(--font-sans); color: var(--grey); }
+.ticket-hint-actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.ticket-hint-actions a { color: var(--blue); font-weight: 800; }
+.contact-copy { flex: none; background: var(--white); color: var(--grey); border: 0; border-radius: 6px; padding: 8px 12px; font: 800 13px var(--font-sans-alt); cursor: pointer; }
+.ticket-hint .contact-copy { background: var(--grey); color: var(--white); }
+.contact-copy:hover, .contact-copy.is-done { background: var(--yellow); color: var(--grey); }
+@media (max-width: 992px) {
+  .pass-hero { min-height: 900px; }
+  .pass-card { top: auto; left: auto; translate: none; margin: 130px auto 0; }
+  .pass-sub { font-size: 15px; }
+}
+
 /* Toolkit logo wall */
 .tool-grid { list-style: none; margin: 96px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4x); }
 .tool-tile { background: transparent; color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4x); padding: var(--space-4x); transition: transform .15s; }

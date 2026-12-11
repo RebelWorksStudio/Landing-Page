@@ -16,7 +16,7 @@ import { SHOWCASE } from "../data/showcase";
             <p class="h4">Not sure which one?</p>
           </div>
         </div>
-        <div><a class="button button-bif callout-cta" href="#discord">Ask us</a></div>
+        <div><a class="button button-bif callout-cta" href="#contact">Ask us</a></div>
       </div>
     </div>
 
@@ -35,14 +35,18 @@ import { SHOWCASE } from "../data/showcase";
               <ul class="offer-systems" aria-label="Available systems">
                 {SHOWCASE.map((build) => (
                   <li class={build.status === "live" ? "is-live" : "is-soon"}>
-                    {build.title.replace(/ System$/, "")}
+                    {build.product
+                      ? <a href={`/systems/${build.slug}`}>{build.title.replace(/ System$/, "")}</a>
+                      : build.title.replace(/ System$/, "")}
                     {build.status !== "live" && <span class="offer-soon"> · soon</span>}
                   </li>
                 ))}
               </ul>
             )}
             <div class="offer-foot">
-              <p class="offer-price">{offer.price ?? offer.priceNote}</p>
+              <p class="offer-price">
+                {offer.price ? <>{offer.price}<span class="offer-price-note">{offer.priceNote}</span></> : offer.priceNote}
+              </p>
               <a
                 class="button button-bif offer-cta"
                 href={offer.cta.href}
@@ -55,6 +59,5 @@ import { SHOWCASE } from "../data/showcase";
         </li>
       ))}
     </ol>
-    <p class="offers-assets">Just need the 3D models, without the scripts? <a href="/assets">Browse 3D assets →</a></p>
   </section>
 </div>

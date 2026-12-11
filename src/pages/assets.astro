@@ -22,7 +22,7 @@ const systemStatus = (slug?: string) => SHOWCASE.find((b) => b.slug === slug)?.s
         <nav aria-label="Main">
           <ul class="assets-nav">
             <li><a href="/#packages">Packages</a></li>
-            <li><a href="/#builds">Systems</a></li>
+            <li><a href="/systems">Systems</a></li>
             <li><a href="/pass">Get a Pass</a></li>
           </ul>
         </nav>
@@ -35,7 +35,7 @@ const systemStatus = (slug?: string) => SHOWCASE.find((b) => b.slug === slug)?.s
           Need the models without the scripted system? Grab them here. Spin every asset in 3D before you buy.
         </p>
         <p class="assets-note">
-          {storeReady ? "Prices in USD, checkout on BuiltByBit." : "Store opening soon on BuiltByBit. Prices in USD. Ask us on Discord to buy now."}
+          {storeReady ? "Prices in USD, checkout on BuiltByBit." : "Store opening soon on BuiltByBit. Prices in USD. Ask to buy and we'll send a quote."}
         </p>
       </section>
     </header>
@@ -73,7 +73,7 @@ const systemStatus = (slug?: string) => SHOWCASE.find((b) => b.slug === slug)?.s
                     {storeReady ? (
                       <a class="button button-bif asset-buy" href={BUILTBYBIT_URL} target="_blank" rel="noreferrer noopener">Buy</a>
                     ) : (
-                      <a class="button button-bif asset-buy" href="/#discord">Ask to buy</a>
+                      <a class="button button-bif asset-buy" href={`/pass?type=asset&item=${encodeURIComponent(asset.name)}`}>Ask to buy</a>
                     )}
                     <a class="asset-sketchfab" href={sketchfabPage(asset)} target="_blank" rel="noreferrer noopener">Sketchfab ↗</a>
                   </div>
